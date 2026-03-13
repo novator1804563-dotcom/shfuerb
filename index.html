@@ -224,14 +224,33 @@
         document.querySelector('.btn-back').style.cursor = currentQuestion === 0 ? 'not-allowed' : 'pointer';
     }
 
-    function showFinishScreen() {
-        document.querySelector('.top-bar').style.display = 'none';
-        document.getElementById('label').style.display = 'none';
-        document.getElementById('questionTitle').innerHTML = '<div class="finish-screen">Спасибо за прохождение тестирования!</div>';
-        document.getElementById('questionsContainer').innerHTML = '';
-        document.querySelector('.center').innerHTML = '<div style="font-size:16px; color:#666; margin-top:20px;">Тест успешно завершен.</div>';
-        testCompleted = true;
-    }
+    async function showFinishScreen() {
+  document.querySelector('.top-bar').style.display = 'none';
+  document.getElementById('label').style.display = 'none';
+  document.getElementById('questionTitle').innerHTML = '<div class="finish-screen">Спасибо за прохождение тестирования!</div>';
+  document.getElementById('questionsContainer').innerHTML = '';
+  document.querySelector('.center').innerHTML = '<div style="font-size:16px; color:#666; margin-top:20px;">Данные отправлены в систему.</div>';
+  
+  // ✅ ОТПРАВКА РЕЗУЛЬТАТОВ В GOOGLE SHEETS
+  try {
+    const response = await fetch('https://script.google.com/macros/s/AKfycbybOp_LEevderLdwJOGCh5iWlQ6PLK72s8tNX05TPKlah50wtozH8GQmHR-k3hHa_IahA/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ 
+        answers: answers  // Все ответы автоматически передаются
+      })
+    });
+    console.log('✅ Данные успешно отправлены в Google Таблицу');
+  } catch (error) {
+    console.error('❌ Ошибка отправки:', error);
+    // Не показываем ошибку пользователю - тест все равно завершен
+  }
+  
+  testCompleted = true;
+}
 
     function updateProgress() {
         const percent = Math.round((currentQuestion + 1) / 12 * 100);
