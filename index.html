@@ -11,7 +11,7 @@
             background: #f3f5f7; 
             margin:0; 
             padding:10px;
-            font-size:16px; /* Базовый размер для мобильных */
+            font-size:16px;
         }
         .container { 
             max-width: 900px; 
@@ -37,14 +37,6 @@
             font-size:14px;
             border:none;
             min-width:100px;
-        }
-        .progress { 
-            padding:8px 16px; 
-            background:#e0e0e0; 
-            border-radius:4px; 
-            font-size:14px;
-            flex:1;
-            text-align:center;
         }
         h1 { 
             font-size:clamp(18px, 4vw, 22px); 
@@ -72,7 +64,7 @@
         }
         .options label {
             display:flex;
-            align-items:flex-start;
+            align-items:center;
             padding:12px 16px;
             border:2px solid #c0c0c0;
             border-radius:6px;
@@ -97,21 +89,18 @@
             border:2px solid #c0c0c0;
             border-radius:3px;
             margin-right:12px;
-            margin-top:2px;
             flex-shrink:0;
             background:#fff;
             position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:center;
         }
         .checkbox-custom::after {
-            content:'';
-            position:absolute;
-            top:4px;
-            left:5px;
-            width:6px;
-            height:10px;
-            border:solid #fff;
-            border-width:0 2px 2px 0;
-            transform:rotate(45deg);
+            content:'✓';
+            font-size:12px;
+            font-weight:bold;
+            color:#fff;
             display:none;
         }
         input[type="radio"]:checked + span .checkbox-custom {
@@ -123,7 +112,7 @@
         }
         .options span {
             display:flex;
-            align-items:flex-start;
+            align-items:center;
             width:100%;
             padding-left:4px;
         }
@@ -174,7 +163,6 @@
             body { padding:5px; }
             .container { padding:15px; margin:0; border-radius:0; box-shadow:none; min-height:100vh; }
             .top-bar { justify-content:center; }
-            .progress { order: -1; margin-bottom:10px; }
             .options label { padding:12px; font-size:16px; }
             .question-text { font-size:18px; }
             h1 { font-size:20px; text-align:center; }
@@ -195,7 +183,7 @@
 <div class="container">
     <div class="top-bar">
         <button class="btn-back" onclick="history.back()">НАЗАД</button>
-        <div class="progress">Демографические данные (1/9)</div>
+        <div></div>
     </div>
 
     <h1>Пожалуйста, заполните демографические данные</h1>
@@ -292,7 +280,6 @@ function onNext() {
     const btn = document.getElementById('nextBtn');
     
     if (form.checkValidity()) {
-        // Сохраняем данные
         const formData = new FormData(form);
         const data = Object.fromEntries(formData);
         localStorage.setItem('demoData', JSON.stringify(data));
@@ -300,9 +287,8 @@ function onNext() {
         btn.disabled = true;
         btn.textContent = 'Переходим...';
         
-        // Переход к тесту
         setTimeout(() => {
-            window.location.href = 'test.html';  // Ваш основной тест
+            window.location.href = 'test.html';
         }, 500);
     } else {
         alert('Пожалуйста, заполните все обязательные поля');
@@ -310,7 +296,6 @@ function onNext() {
     }
 }
 
-// Автофокус на первое поле
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('input[name="age"]').focus();
 });
